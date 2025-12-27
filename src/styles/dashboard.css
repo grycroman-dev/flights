@@ -1,9 +1,26 @@
+/* Fixed Shell Strategy for Mobile Stability */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    /* Locks the viewport */
+    overflow: hidden;
+    inset: 0;
+}
+
 .app-container {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    width: 100vw;
+    height: 100%;
+    /* Fill fixed body */
+    width: 100%;
     overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
 }
 
 .app-header {
@@ -28,7 +45,6 @@
     display: flex;
     position: relative;
     min-height: 0;
-    /* Crucial for nested flex scrolling */
 }
 
 .sidebar {
@@ -39,15 +55,113 @@
     flex-direction: column;
     z-index: 50;
     overflow: hidden;
-    /* Fix for nested flex scrolling */
+    transition: width 0.3s ease, opacity 0.3s ease;
+    /* Smooth toggle */
+}
+
+/* Sidebar Collapsed State - Desktop */
+.sidebar.collapsed {
+    width: 0;
+    min-width: 0;
+    flex-basis: 0;
+    opacity: 0;
+    pointer-events: none;
+    border: none;
+    padding: 0;
+    margin: 0;
 }
 
 .map-container {
     flex: 1;
     background: #000;
-    /* Placeholder for map */
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* Footer Styles */
+/* Footer Styles - Force Fixed Bottom */
+.app-footer {
+    position: fixed;
+    /* Relative to viewport */
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: auto;
+    min-height: 30px;
+    background: var(--glass-bg);
+    border-top: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 20px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    font-size: 0.75rem;
+    color: var(--text-color);
+    opacity: 1;
+    z-index: 9999;
+}
+
+/* Adjust content to not be covered by fixed footer */
+.app-content {
+    padding-bottom: calc(50px + env(safe-area-inset-bottom));
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    .app-content {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: 50%;
+        border-right: none;
+        border-top: 1px solid var(--glass-border);
+        order: 2;
+        transition: height 0.3s ease;
+        /* Smooth toggle height on mobile */
+    }
+
+    /* Sidebar Collapsed State - Mobile */
+    .sidebar.collapsed {
+        height: 0;
+        width: 100%;
+        /* Keep width, collapse height */
+        padding: 0;
+        border: none;
+    }
+
+    .map-container {
+        width: 100%;
+        height: 50%;
+        /* Initial state sharing with sidebar */
+        order: 1;
+        flex: 1;
+        /* If sidebar collapses (height 0), map should grow? 
+                   .app-content is flex-col.
+                   If sidebar.collapsed -> height:0.
+                   map-container needs to grow to fill remaining space.
+                   So let's ensure map-container is set to flex-grow: 1.
+                   It already has flex: 1.
+                   So if sidebar is 0 height, map should take full height.
+                */
+    }
+
+    .app-header h1 {
+        font-size: 1rem;
+    }
+
+    /* Smaller fonts for statistics to prevent wrapping */
+    .active-flights-count {
+        font-size: 0.7rem !important;
+    }
+
+    /* Make language button smaller too */
+    .app-header button {
+        padding: 4px 8px !important;
+        font-size: 0.7rem !important;
+    }
 }

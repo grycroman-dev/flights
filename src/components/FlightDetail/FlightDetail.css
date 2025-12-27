@@ -91,3 +91,40 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     margin-bottom: 5px;
 }
+
+/* Mobile Optimization for Detail Card */
+@media (max-width: 768px) {
+    .flight-detail-overlay {
+        top: auto;
+        bottom: 20px;
+        /* Move to bottom */
+        right: 0;
+        left: 0;
+        /* Center horizontally or fill width */
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .flight-detail-card {
+        width: 100%;
+        max-width: 400px;
+        max-height: 70vh;
+        /* allow seeing map behind */
+        overflow-y: auto;
+    }
+}
+
+/* Specific fix for landscape mobile */
+@media (max-height: 500px) {
+    .flight-detail-overlay {
+        bottom: 5px;
+    }
+
+    .flight-detail-card {
+        max-height: 85vh;
+        /* Use more space in landscape */
+        padding: 10px;
+    }
+}

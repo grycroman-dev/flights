@@ -1,0 +1,19 @@
+/* Collapsible Sidebar Support */
+.sidebar.collapsed {
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+    border: none;
+    padding: 0;
+}
+
+/* Ensure map takes full space when sidebar is gone */
+/* Flexbox handles this automatically since .map-container is flex: 1 */
+
+@media (max-width: 768px) {
+    .sidebar.collapsed {
+        height: 0;
+        width: 100%;
+        /* Keep width 100% just collapse height */
+    }
+}

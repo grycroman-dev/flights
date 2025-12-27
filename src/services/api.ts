@@ -23,7 +23,10 @@ export async function fetchFlights(): Promise<Flight[]> {
         const response = await fetch(`${BASE_URL}/states/all?${params.toString()}`);
 
         if (!response.ok) {
-            throw new Error(`API Error: ${response.statusText}`);
+            if (response.status === 429) {
+                throw new Error('RATE_LIMIT');
+            }
+            throw new Error(`HTTP_ERROR_${response.status}`);
         }
 
         const data = await response.json();
@@ -54,6 +57,6 @@ export async function fetchFlights(): Promise<Flight[]> {
 
     } catch (error) {
         console.error('Failed to fetch flights:', error);
-        return [];
+        throw error;
     }
 }

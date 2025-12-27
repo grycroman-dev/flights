@@ -23,10 +23,34 @@ interface MapComponentProps {
     flightHistory: Record<string, [number, number][]>;
     selectedFlight: Flight | null;
     onSelectFlight: (flight: Flight) => void;
+    isSidebarOpen: boolean;
 }
 
-// Component to handle map center updates if needed, logic can be added here
-const MapUpdater: React.FC = () => {
+import { useMap } from 'react-leaflet';
+import { useEffect } from 'react';
+
+const MapUpdater: React.FC<{ selectedFlight: Flight | null; isSidebarOpen: boolean }> = ({ selectedFlight, isSidebarOpen }) => {
+    const map = useMap();
+
+    // Handle Resize when sidebar toggles
+    useEffect(() => {
+        const timeout = setTimeout(() => {
+            map.invalidateSize();
+        }, 300); // Match CSS transition duration
+        return () => clearTimeout(timeout);
+    }, [isSidebarOpen, map]);
+
+    // Handle FlyTo
+    useEffect(() => {
+        if (selectedFlight && selectedFlight.latitude && selectedFlight.longitude) {
+
+            map.flyTo([selectedFlight.latitude, selectedFlight.longitude], 10, {
+                animate: true,
+                duration: 1.5
+            });
+        }
+    }, [selectedFlight, map]);
+
     return null;
 }
 
@@ -56,7 +80,7 @@ const createPlaneIcon = (heading: number, isSelected: boolean) => {
     });
 };
 
-export const MapComponent: React.FC<MapComponentProps> = ({ flights, flightHistory, selectedFlight, onSelectFlight }) => {
+export const MapComponent: React.FC<MapComponentProps> = ({ flights, flightHistory, selectedFlight, onSelectFlight, isSidebarOpen }) => {
     const czCenter: [number, number] = [49.8175, 15.4730]; // Center of CZ
     const defaultZoom = 7;
 
@@ -105,7 +129,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({ flights, flightHisto
                 />
             )}
 
-            <MapUpdater />
+            <MapUpdater selectedFlight={selectedFlight} isSidebarOpen={isSidebarOpen} />
         </MapContainer>
     );
 };
