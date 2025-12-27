@@ -1,0 +1,53 @@
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.app-header {
+    height: 60px;
+    background: var(--glass-bg);
+    border-bottom: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 100;
+}
+
+.app-header h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.app-content {
+    flex: 1;
+    display: flex;
+    position: relative;
+    min-height: 0;
+    /* Crucial for nested flex scrolling */
+}
+
+.sidebar {
+    width: 350px;
+    background: var(--secondary-color);
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+    overflow: hidden;
+    /* Fix for nested flex scrolling */
+}
+
+.map-container {
+    flex: 1;
+    background: #000;
+    /* Placeholder for map */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

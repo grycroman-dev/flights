@@ -1,0 +1,32 @@
+.flight-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.flight-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.flight-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.flight-callsign {
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 4px;
+}
+
+.flight-country {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+}
